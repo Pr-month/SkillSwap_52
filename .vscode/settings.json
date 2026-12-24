@@ -1,4 +1,0 @@
-{
-  "js/ts.tsdk.path": "node_modules/typescript/lib",
-  "prettier.prettierPath": "node_modules/prettier/index.mjs"
-}
