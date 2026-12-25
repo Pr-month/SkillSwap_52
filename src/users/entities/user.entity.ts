@@ -13,7 +13,7 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
+  @Column({ select: false })
   password: string;
 
   @Column({ type: 'text', nullable: true })
@@ -34,6 +34,6 @@ export class User {
   @Column({ type: 'varchar', default: UserRole.USER })
   role: UserRole;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ type: 'varchar', nullable: true, select: false })
   refreshToken: string | null;
 }
