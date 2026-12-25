@@ -1,9 +1,6 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-
-export enum UserRole {
-  USER = 'USER',
-  ADMIN = 'ADMIN',
-}
+import { Gender } from '../../common/enums/gender.enum';
+import { UserRole } from '../../common/enums/user-role.enum';
 
 @Entity('users')
 export class User {
@@ -29,7 +26,7 @@ export class User {
   city: string | null;
 
   @Column({ type: 'varchar', nullable: true })
-  gender: string | null;
+  gender: Gender | null;
 
   @Column({ type: 'varchar', nullable: true })
   avatar: string | null;
