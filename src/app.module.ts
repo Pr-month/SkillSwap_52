@@ -5,6 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { appConfig } from './config/app.config';
 import { AppDataSource } from './ormconfig';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { AppDataSource } from './ormconfig';
       load: [appConfig],
     }),
     TypeOrmModule.forRoot(AppDataSource.options),
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
