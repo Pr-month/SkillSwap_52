@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { appConfig } from './config/app.config';
 import { AppDataSource } from './ormconfig';
 import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { UsersModule } from './users/users.module';
     }),
     TypeOrmModule.forRoot(AppDataSource.options),
     UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
